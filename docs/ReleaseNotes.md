@@ -1,3 +1,41 @@
+# UADK engine Release v1.9 Dec 2026
+
+## New Features
+- Provider: Add TLS 1.x GCM record offload and TLS CBC record mode support
+- UADK/ECDH: Support cofactor ECDH mode with hardware acceleration
+- Provider: Support DHKEM with KDF CEK ALG parameter parsing
+- Provider/DH: Allow q parameter in hardware key generation, and add small
+  subgroup and derived secret validation
+- Provider: Add gen_get_params callbacks for OpenSSL 3.4+ and
+  EC_GROUP_CHECK_TYPE in EC gen_settable_params
+- Engine: Add the compilation option --with-gmssl
+
+## Fixes
+- Security: Securely release DH/ECDH/SM2 private keys and use secure BN
+  allocation for private keys and signing nonce.
+- Memory: Fix double-free in AEAD, async init and multi-thread paths, and
+  fix memory leaks in error paths and EC/ECX key management.
+- Multi-thread: Fix session allocation error and double free problem
+  in uadk provider.
+- Cipher: Fix stream mode ciphertext error on non-aligned multi-update,
+  cipher oiv reset and dupctx defects.
+- Async: Fix return value checks, async error handling and soft fallback
+  on HW poll failure.
+- RSA: Copy PSS params to generated key, relax decrypt flen check, and
+  fallback to software for multi-prime keygen.
+- EC/ECX: Validate preset private key upper bound in keygen, and fix
+  X25519 key bits value and key material handling.
+- SM2: Fix wrong parameter order in wd_xxx_init2_ call, and copy md_nid
+  and md_update_status in SM2 ctx copy.
+- DH: Correct priv_key bit 0 for g=2 quadratic non-residue in hardware
+  key generation.
+- Compatibility: Align RSA/ECDSA signature with default provider, and
+  fallback to software for DHKEM IKM key derivation and non-default
+  IV lengths.
+
+## Working combination
+- UADK v2.12
+- OpenSSL 1.1.1f & OpenSSL 3.0+
 # UADK engine Release v1.8 June 2026
 
 ## New Features
